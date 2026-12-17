@@ -1,0 +1,20 @@
+name: Decode T68S PDF
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 to PDF
+        run: |
+          base64 -d pdf.b64 > T68S_Installation_Manual.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add T68S_Installation_Manual.pdf
+          git commit -m "Add decoded T68S installation manual" || true
+          git push
